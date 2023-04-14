@@ -1,12 +1,52 @@
 
 # Deploying Discovery to a local Code-Ready-Container cluster.
 
-These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery` namespace.
+These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery` namespace. Prerequisite is that the Openshift-Local (CRC) and related `oc` and `podman` or `docker` are installed.
 
 First step is to build the quipucords container image.
 
 ```
 $ cd ~/projects/quipucords
 $ make build-container
+```
+
+Then Login to the CRC cluster:
+
+```
+$ cd ~/projects/discovery-deployer
+$ make login-crc
+```
+
+Next step is to create the discovery namespace:
+
+```
+$ make init-ocp
+``` 
+
+Next, we need to login to the Quay registry and push the quipucord image:
+
+```
+$ make login-registry
+$ make push QUAY_USER=<your_quay_userid>
+```
+
+Finally, deploy discovery:
+
+```
+$ make deploy QUAY_USER=<your_quay_userid>
+```
+
+You can see the deployment progress via `crc console` or simply get the pods `oc get pods`
+
+
+```
+$ oc get pods
+NAME                                       READY   STATUS    RESTARTS   AGE
+discovery-celery-worker-75ff6b7996-8wml5   1/1     Running   1          6h10m
+discovery-celery-worker-75ff6b7996-rpn57   1/1     Running   1          159m
+discovery-celery-worker-75ff6b7996-xhnpp   1/1     Running   1          6h10m
+discovery-db-7d875d8d44-df78h              1/1     Running   1          6h18m
+discovery-quipucords-786448c76b-4r9kj      1/1     Running   1          177m
+discovery-redis-67b55f59f6-z9qzz           1/1     Running   1          6h31m
 ```
 
