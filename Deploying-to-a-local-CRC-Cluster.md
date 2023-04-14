@@ -30,6 +30,18 @@ $ make login-registry
 $ make push QUAY_USER=<your_quay_userid>
 ```
 
+Next step, we need to create the pull secret so OpenShift can access the registry:
+
+```
+$ make create-pull-secret QUAY_USER=<your_quay_userid> QUAY_PASSWORD=<your_quay_password> QUAY_EMAIL=<your_quay_email>
+```
+
+You can also run the script directly as follows:
+
+```
+$ ./create_pull_secret.sh <your_quay_userid> <your_quay_password> <your_quay_email>
+```
+
 Finally, deploy discovery:
 
 ```
