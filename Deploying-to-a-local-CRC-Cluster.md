@@ -62,3 +62,9 @@ discovery-quipucords-786448c76b-4r9kj      1/1     Running   1          177m
 discovery-redis-67b55f59f6-z9qzz           1/1     Running   1          6h31m
 ```
 
+Here are some of the screen shots for the deployment discovery product:
+
+<img width="1308" alt="Screenshot 2023-04-13 at 11 08 45 PM" src="https://user-images.githubusercontent.com/5797328/232171948-9e35e41f-112e-49cb-a862-921ad1ed1b7e.png">
+
+<img width="1307" alt="Screenshot 2023-04-13 at 11 09 11 PM" src="https://user-images.githubusercontent.com/5797328/232171961-b615a855-e984-472b-a693-22d1895c0aaf.png">
+
