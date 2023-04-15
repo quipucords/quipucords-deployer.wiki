@@ -66,5 +66,35 @@ Here are some of the screen shots for the deployment discovery product:
 
 <img width="1308" alt="Screenshot 2023-04-13 at 11 08 45 PM" src="https://user-images.githubusercontent.com/5797328/232171948-9e35e41f-112e-49cb-a862-921ad1ed1b7e.png">
 
+
 <img width="1307" alt="Screenshot 2023-04-13 at 11 09 11 PM" src="https://user-images.githubusercontent.com/5797328/232171961-b615a855-e984-472b-a693-22d1895c0aaf.png">
+
+
+<img width="1309" alt="Screenshot 2023-04-13 at 11 09 36 PM" src="https://user-images.githubusercontent.com/5797328/232173470-8546800a-5e05-4e7d-9d06-817be3f1cb29.png">
+
+Accessing the discovery console (open issue):
+
+Deploying Discovery should be via the CRC route create for discovery-server:
+
+```
+$ discovery_server="`oc get routes/discovery-server -o json | jq -r '.spec.host'`"
+$ echo ${discovery-server}
+discovery-server.apps-crc.testing
+```
+
+Then just open the web ui console:
+
+```
+$ open "http://${discovery_server}:8000/"
+```
+
+But somehow CRC cannot access the page, so for just I just define a port forward to the discovery-quipucords pod as follows:
+
+```
+$ pod_name=`oc get pods --selector="app=discovery-quipucords" -o json | jq -r '.items[0] | .metadata.name'`
+$ oc port_forward pods/${pod_name} 8000
+$ open http://localhost:8000/
+```
+
+
 
