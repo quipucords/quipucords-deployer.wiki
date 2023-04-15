@@ -74,7 +74,7 @@ Deploying Discovery should be via the CRC route create for discovery-server:
 ```
 $ discovery_server="`oc get routes/discovery-server -o json | jq -r '.spec.host'`"
 $ echo ${discovery-server}
-discovery-server.apps-crc.testing
+discovery-server-discovery.apps-crc.testing
 ```
 
 Then just open the web ui console:
@@ -83,10 +83,10 @@ Then just open the web ui console:
 $ open "http://${discovery_server}:8000/"
 ```
 
-But somehow CRC cannot access the page, so for just I just define a port forward to the discovery-quipucords pod as follows:
+But somehow CRC cannot access the page, so for just I just define a port forward to the discovery-server pod as follows:
 
 ```
-$ pod_name=`oc get pods --selector="app=discovery-quipucords" -o json | jq -r '.items[0] | .metadata.name'`
+$ pod_name=`oc get pods --selector="app=discovery-server" -o json | jq -r '.items[0] | .metadata.name'`
 $ oc port_forward pods/${pod_name} 8000
 $ open http://localhost:8000/
 ```
