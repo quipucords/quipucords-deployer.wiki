@@ -77,7 +77,7 @@ $ echo ${discovery-server}
 discovery-server-discovery.apps-crc.testing
 ```
 
-Then just open the web ui console:
+Then just open the web ui console [https://discovery-server-discovery.apps.crc.testing](discovery-server-discovery.apps.crc.testing):
 
 ```
 $ open "https://${discovery_server}/"
