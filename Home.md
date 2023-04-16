@@ -6,4 +6,4 @@ Here you'll hopefully find helpful docs and instructions on how to best use the 
 - [Undeploying Discovery from the local CRC Cluster](Undeploying-Discovery-from-the-local-CRC-Cluster)
 
 The scripts and templates here have been tested against:
-- OpenShift Local (aka Code-Ready-Container) running on the development system
+- **OpenShift Local** (aka Code-Ready-Container) running on the development system
