@@ -10,4 +10,4 @@ $ make undeploy
 
 Once completed, running `oc get pods` should return nothing. After which, another deployment can be made.
 
-`Note`: the makefile target painfully goes through each object type. We could simplify do this by deleting objects via selectors (i.e. app=discovery*) at a later date.
+`Note`: the makefile target painfully goes through each object type. We could simplify this by deleting objects via selectors (i.e. app=discovery*) at a later date.
