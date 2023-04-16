@@ -5,6 +5,10 @@ Here you'll hopefully find helpful docs and instructions on how to best use the 
 - [Deploying to a local CRC Cluster](Deploying-to-a-local-CRC-Cluster)
 - [Undeploying Discovery from the local CRC Cluster](Undeploying-Discovery-from-the-local-CRC-Cluster)
 
+Deployment of Discovery on OpenShift Local. (Code-Ready-Container):
+
+<img width="1454" alt="Screenshot 2023-04-16 at 9 09 10 AM" src="https://user-images.githubusercontent.com/5797328/232313671-d78b6cb7-756c-4b00-ad37-080bb37baf9d.png">
+
 The scripts and templates here have been tested against:
 - **OpenShift Local** (aka Code-Ready-Container) running on the development system
 
