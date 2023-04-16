@@ -80,16 +80,10 @@ discovery-server-discovery.apps-crc.testing
 Then just open the web ui console:
 
 ```
-$ open "http://${discovery_server}:8000/"
+$ open "https://${discovery_server}/"
 ```
 
-But somehow CRC cannot access the page, so for just I just define a port forward to the discovery-server pod as follows:
-
-```
-$ pod_name=`oc get pods --selector="app=discovery-server" -o json | jq -r '.items[0] | .metadata.name'`
-$ oc port_forward pods/${pod_name} 8000
-$ open http://localhost:8000/
-```
+`Note`: discovery-server-discovery.apps-crc.testing is the \<service_name\>-\<namespace\>.apps-crc.testing signature.
 
 
 
