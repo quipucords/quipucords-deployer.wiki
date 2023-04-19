@@ -8,7 +8,7 @@ First step is to build the quipucords container image.
 ```
 $ cd ~/projects/quipucords
 $ make build-container
-$ docker push quipucords quay.io/<quay_user_id>/quipucords:latest
+$ docker push quipucords quay.io/**<quay_user_id>**/quipucords:latest
 ```
 
 Then back in the discovery-deployer repo, simply run discodeploy --deploy:
@@ -28,9 +28,9 @@ OCP_PASSWORD (********):
 DISCOVERY_NAMESPACE (discovery): 
 DISCOVERY_REGISTRY (quay.io): 
 QUIPUCORDS_IMAGE_TAG (latest): 
-REGISTRY_USER (quay_user): abellott
+REGISTRY_USER (quay_user): **<quay_user_id>**
 
-About to deploy Discovery image "quay.io/abellott/quipucords:latest" to "api.crc.testing:6443"
+About to deploy Discovery image "quay.io/**<quay_user_id>**/quipucords:latest" to "api.crc.testing:6443"
 as user "developer" to project "discovery" namespace (y/n)? y
 Logging into the OpenShift cluster api.crc.testing:6443 ...
 Login successful.
@@ -43,7 +43,7 @@ You have access to the following projects and can switch between them with 'oc p
 Using project "discovery".
 Creating project discovery ...
 REGISTRY_PASSWORD (********): 
-REGISTRY_EMAIL (quay_user@redhat.com): abellott@redhat.com
+REGISTRY_EMAIL (quay_user@redhat.com): **<quay_user_id>**@redhat.com
 Creating the Discovery pull secret discovery-pull-secret ...
 secret/discovery-pull-secret created
 Linking the discovery-pull-secret to the default service_account ...
@@ -59,7 +59,7 @@ template.template.openshift.io/discovery created
         * Path for the Ansible Remote Temp directory.=/var/data/tmp/ansible/remote
         * Path for the Ansible Local Temp directory.=/var/data/tmp/ansible/local
         * Path for the Django secret=/app/quipucords/secret.txt
-        * Container image for the Discovery server.=quay.io/abellott/quipucords:latest
+        * Container image for the Discovery server.=quay.io/**<quay_user_id>**/quipucords:latest
         * Discovery Service Account Name=discovery-sa
         * Discovery Celery Worker Minimum Replica Count=3
         * Discovery Server Host Name=discovery-server-discovery.apps-crc.testing
