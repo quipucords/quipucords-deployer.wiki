@@ -14,5 +14,5 @@ The script and template here have been tested against:
 
 
 Dependent PRs:
-- https://github.com/quipucords/quipucords/pull/2324 - Adding support for QPC_SERVER_PORT  (Merged)
-- https://github.com/quipucords/quipucords/pull/2325 - Adding the ps command to the docker image  (Merged)
+- https://github.com/quipucords/quipucords/pull/2324 - Adding support for QPC_SERVER_PORT  (_**Merged**_)
+- https://github.com/quipucords/quipucords/pull/2325 - Adding the ps command to the docker image  (_**Merged**_)
