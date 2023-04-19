@@ -2,12 +2,22 @@
 
 
 While one can go ahead and delete all the individual resources created for us during a deployment, the following
-convenient target is provided via the makefile:
+command simplifies the process:
 
 ```
-$ make undeploy
+$ cd ~/projects/discovery-deployer
+$ discodeploy --undeploy
+```
+
+```
+Discovery UnDeployer ...
+
+DISCOVERY_NAMESPACE (discovery): 
+
+About to undeploy Discovery from "api.crc.testing:6443"
+as user "developer" in project "discovery" namespace (y/n)? y
+...
 ```
 
 Once completed, running `oc get pods` should return nothing. After which, another deployment can be made.
 
-`Note`: the makefile target painfully goes through each object type. We could simplify this by deleting objects via selectors (i.e. app=discovery*) at a later date.
