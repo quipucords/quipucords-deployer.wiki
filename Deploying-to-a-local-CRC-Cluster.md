@@ -17,7 +17,7 @@ Then back in the discovery-deployer repo, simply run discodeploy --deploy:
 $ cd ~/projects/discovery-deployer
 $ discodeploy --deploy
 ```
-`
+
 
 You can see the deployment progress via `crc console` or simply get the pods `oc get pods`
 
