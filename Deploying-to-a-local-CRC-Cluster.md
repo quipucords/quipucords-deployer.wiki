@@ -8,40 +8,16 @@ First step is to build the quipucords container image.
 ```
 $ cd ~/projects/quipucords
 $ make build-container
+$ docker push quipucords quay.io/<quay_user_id>/quipucords:latest
 ```
 
-Then Login to the CRC cluster:
+Then back in the discovery-deployer repo, simply run discodeploy --deploy:
 
 ```
 $ cd ~/projects/discovery-deployer
-$ make login-crc
+$ discodeploy --deploy
 ```
-
-Next step is to create the discovery namespace:
-
-```
-$ make init-ocp
-``` 
-
-Next, we need to login to the Quay registry and push the quipucord image:
-
-```
-$ make login-registry
-$ make push QUAY_USER=<your_quay_userid>
-```
-
-Next step, we need to create the pull secret so OpenShift can access the registry:
-
-
-```
-$ ./create_pull_secret.sh <your_quay_userid> <your_quay_password> <your_quay_email>
-```
-
-Finally, deploy discovery:
-
-```
-$ make deploy QUAY_USER=<your_quay_userid>
-```
+`
 
 You can see the deployment progress via `crc console` or simply get the pods `oc get pods`
 
