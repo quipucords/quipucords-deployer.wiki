@@ -18,6 +18,75 @@ $ cd ~/projects/discovery-deployer
 $ discodeploy --deploy
 ```
 
+```
+abellotti $ ./discodeploy --deploy
+Discovery Deployer ...
+
+OCP_SERVER (api.crc.testing:6443): 
+OCP_USER (developer): 
+OCP_PASSWORD (********): 
+DISCOVERY_NAMESPACE (discovery): 
+DISCOVERY_REGISTRY (quay.io): 
+QUIPUCORDS_IMAGE_TAG (latest): 
+REGISTRY_USER (quay_user): abellott
+
+About to deploy Discovery image "quay.io/abellott/quipucords:latest" to "api.crc.testing:6443"
+as user "developer" to project "discovery" namespace (y/n)? y
+Logging into the OpenShift cluster api.crc.testing:6443 ...
+Login successful.
+
+You have access to the following projects and can switch between them with 'oc project <projectname>':
+
+    demos
+  * discovery
+
+Using project "discovery".
+Creating project discovery ...
+REGISTRY_PASSWORD (********): 
+REGISTRY_EMAIL (quay_user@redhat.com): abellott@redhat.com
+Creating the Discovery pull secret discovery-pull-secret ...
+secret/discovery-pull-secret created
+Linking the discovery-pull-secret to the default service_account ...
+Linking the discovery-pull-secret to the deployer service_account ...
+template.template.openshift.io/discovery created
+--> Deploying template "discovery/discovery" to project discovery
+
+     discovery
+     ---------
+     The Discovery Server application
+
+     * With parameters:
+        * Path for the Ansible Remote Temp directory.=/var/data/tmp/ansible/remote
+        * Path for the Ansible Local Temp directory.=/var/data/tmp/ansible/local
+        * Path for the Django secret=/app/quipucords/secret.txt
+        * Container image for the Discovery server.=quay.io/abellott/quipucords:latest
+        * Discovery Service Account Name=discovery-sa
+        * Discovery Celery Worker Minimum Replica Count=3
+        * Discovery Server Host Name=discovery-server-discovery.apps-crc.testing
+        * Discovery Server Cluster Host Name=discovery-server.discovery.svc.cluster.local
+        * Discovery Server SSL Port (API/UI)=8443
+        * Discovery Redis Server Cluster Host Name=discovery-redis.discovery.svc.cluster.local
+        * Discovery Redis Port=6379
+        * Discovery PostgresQL Server Cluster Host Name=discovery-db.discovery.svc.cluster.local
+        * Discovery PostgresQL Database Port=5432
+
+--> Creating resources ...
+    serviceaccount "discovery-sa" created
+    persistentvolumeclaim "discovery-data-volume-claim" created
+    persistentvolumeclaim "discovery-log-volume-claim" created
+    service "discovery-server" created
+    service "discovery-redis" created
+    service "discovery-db" created
+    route.route.openshift.io "discovery-server" created
+    deployment.apps "discovery-server" created
+    deployment.apps "discovery-celery-worker" created
+    deployment.apps "discovery-db" created
+    deployment.apps "discovery-redis" created
+--> Success
+    Access your application via route 'discovery-server-discovery.apps-crc.testing' 
+    Run 'oc status' to view your app.
+```
+
 
 You can see the deployment progress via `crc console` or simply get the pods `oc get pods`
 
