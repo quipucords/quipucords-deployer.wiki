@@ -25,7 +25,8 @@ Discovery Deployer ...
 OCP_SERVER (api.crc.testing:6443): 
 OCP_USER (developer): 
 OCP_PASSWORD (********): 
-DISCOVERY_NAMESPACE (discovery): 
+DISCOVERY_NAMESPACE (discovery):
+APPLICATION_DOMAIN (discovery-server-discovery.apps-crc.testing): 
 DISCOVERY_REGISTRY (quay.io): 
 QUIPUCORDS_IMAGE_TAG (latest): 
 REGISTRY_USER (quay_user): quay_user_id
@@ -42,7 +43,7 @@ You have access to the following projects and can switch between them with 'oc p
 
 Using project "discovery".
 Creating project discovery ...
-REGISTRY_PASSWORD (********): 
+REGISTRY_PASSWORD (): 
 REGISTRY_EMAIL (quay_user@redhat.com): quay_user_id@redhat.com
 Creating the Discovery pull secret discovery-pull-secret ...
 secret/discovery-pull-secret created
