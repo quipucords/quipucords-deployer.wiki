@@ -12,6 +12,9 @@ $ discodeploy --undeploy
 ```
 Discovery UnDeployer ...
 
+OCP_SERVER (api.crc.testing:6443):
+OCP_USER (developer):
+OCP_PASSWORD (*********):
 DISCOVERY_NAMESPACE (discovery): 
 
 About to undeploy Discovery from "api.crc.testing:6443"
