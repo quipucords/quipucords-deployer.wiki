@@ -1,7 +1,7 @@
 
 # Deploying Discovery to a local Code-Ready-Container cluster.
 
-These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery` namespace. Prerequisite is that the Openshift-Local (CRC) and related `oc` and `podman` or `docker` are installed.
+These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery-dev` namespace. Prerequisite is that the Openshift-Local (CRC) and related `oc` and `podman` or `docker` are installed.
 
 First step is to build the quipucords container image.
 
@@ -30,6 +30,8 @@ APPLICATION_DOMAIN (discovery-server-discovery.apps-crc.testing):
 DISCOVERY_REGISTRY (quay.io): 
 QUIPUCORDS_IMAGE_TAG (latest): 
 REGISTRY_USER (quay_user): quay_user_id
+REGRISTY_BASE (quay.io/quay_user_id): 
+DISCOVERY_SERVER_IMAGE (quay.io/quay_user_id/quipucords:latest):
 
 About to deploy Discovery image "quay.io/quay_user_id/quipucords:latest" to "api.crc.testing:6443"
 as user "developer" to project "discovery" namespace (y/n)? y
@@ -43,8 +45,10 @@ You have access to the following projects and can switch between them with 'oc p
 
 Using project "discovery".
 Creating project discovery ...
+
 REGISTRY_PASSWORD (): 
-REGISTRY_EMAIL (quay_user@redhat.com): quay_user_id@redhat.com
+REGISTRY_EMAIL (quay_user_id@redhat.com):
+
 Creating the Discovery pull secret discovery-pull-secret ...
 secret/discovery-pull-secret created
 Linking the discovery-pull-secret to the default service_account ...
@@ -57,6 +61,8 @@ template.template.openshift.io/discovery created
      The Discovery Server application
 
      * With parameters:
+        * Discovery Project namespace=discovery
+        * Application Hostname=discovery-server-discovery.apps-crc.testing
         * Path for the Ansible Remote Temp directory.=/var/data/tmp/ansible/remote
         * Path for the Ansible Local Temp directory.=/var/data/tmp/ansible/local
         * Path for the Django secret=/app/quipucords/secret.txt
@@ -86,6 +92,8 @@ template.template.openshift.io/discovery created
 --> Success
     Access your application via route 'discovery-server-discovery.apps-crc.testing' 
     Run 'oc status' to view your app.
+
+Application Url: https://discovery-server-discovery.apps-crc.testing
 ```
 
 
