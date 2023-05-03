@@ -29,6 +29,7 @@ DISCOVERY_NAMESPACE (discovery):
 APPLICATION_DOMAIN (discovery-server-discovery.apps-crc.testing): 
 DISCOVERY_REGISTRY (quay.io): 
 QUIPUCORDS_IMAGE_TAG (latest): 
+DJANGO_SECRET_KEY (): 
 REGISTRY_USER (quay_user): quay_user_id
 REGRISTY_BASE (quay.io/quay_user_id): 
 DISCOVERY_SERVER_IMAGE (quay.io/quay_user_id/quipucords:latest):
