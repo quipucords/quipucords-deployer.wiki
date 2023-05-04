@@ -1,7 +1,7 @@
 
 # Deploying Discovery to a local Code-Ready-Container cluster.
 
-These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery-dev` namespace. Prerequisite is that the Openshift-Local (CRC) and related `oc` and `podman` or `docker` are installed.
+These instructions will deploy Discovery using the `developer` account on CRC (api.crc.testing:6443) and into the `discovery` namespace. Prerequisite is that the Openshift-Local (CRC) and related `oc` and `podman` or `docker` are installed.
 
 First step is to build the quipucords container image.
 
@@ -31,7 +31,7 @@ DJANGO_SECRET_KEY ():
 REGISTRY_USER (quipucords): abellott
 
 About to deploy Discovery image "quay.io/abellott/quipucords:latest" to "api.crc.testing:6443"
-as user "developer" to project "discovery-dev" namespace (y/n)? y
+as user "developer" to project "discovery" namespace (y/n)? y
 Logging into the OpenShift cluster api.crc.testing:6443 ...
 Login successful.
 
