@@ -15,71 +15,57 @@ Then back in the discovery-deployer repo, simply run discodeploy --deploy:
 
 ```
 $ cd ~/projects/discovery-deployer
-$ discodeploy --deploy
-```
-
-```
-abellotti $ ./discodeploy --deploy
+$ ./discodeploy --deploy
 Discovery Deployer ...
 
 OCP_SERVER (api.crc.testing:6443): 
 OCP_USER (developer): 
-OCP_PASSWORD (********): 
-DISCOVERY_NAMESPACE (discovery):
+OCP_PASSWORD (*********): 
+DISCOVERY_NAMESPACE (discovery): discovery
+APPLICATION_DOMAIN_SUFFIX (apps-crc.testing): 
 APPLICATION_DOMAIN (discovery-server-discovery.apps-crc.testing): 
 DISCOVERY_REGISTRY (quay.io): 
 QUIPUCORDS_IMAGE_TAG (latest): 
+DISCOVERY_SERVER_IMAGE (quay.io/quipucords/quipucords:latest): quay.io/abellott/quipucords:latest
 DJANGO_SECRET_KEY (): 
-REGISTRY_USER (quay_user): quay_user_id
-REGRISTY_BASE (quay.io/quay_user_id): 
-DISCOVERY_SERVER_IMAGE (quay.io/quay_user_id/quipucords:latest):
+REGISTRY_USER (quipucords): abellott
 
-About to deploy Discovery image "quay.io/quay_user_id/quipucords:latest" to "api.crc.testing:6443"
-as user "developer" to project "discovery" namespace (y/n)? y
+About to deploy Discovery image "quay.io/abellott/quipucords:latest" to "api.crc.testing:6443"
+as user "developer" to project "discovery-dev" namespace (y/n)? y
 Logging into the OpenShift cluster api.crc.testing:6443 ...
 Login successful.
 
 You have access to the following projects and can switch between them with 'oc project <projectname>':
 
-    demos
-  * discovery
+    discovery
+  * discovery-dev
 
 Using project "discovery".
 Creating project discovery ...
-
-REGISTRY_PASSWORD (): 
-REGISTRY_EMAIL (quay_user_id@redhat.com):
-
-Creating the Discovery pull secret discovery-pull-secret ...
-secret/discovery-pull-secret created
-Linking the discovery-pull-secret to the default service_account ...
-Linking the discovery-pull-secret to the deployer service_account ...
 template.template.openshift.io/discovery created
---> Deploying template "discovery/discovery" to project discovery
+--> Deploying template "discovery/discovery" to project discovery-dev
 
      discovery
      ---------
      The Discovery Server application
 
      * With parameters:
-        * Discovery Project namespace=discovery
+        * Discovery Project namespace=discovery-dev
         * Application Hostname=discovery-server-discovery.apps-crc.testing
         * Path for the Ansible Remote Temp directory.=/var/data/tmp/ansible/remote
         * Path for the Ansible Local Temp directory.=/var/data/tmp/ansible/local
-        * Path for the Django secret=/app/quipucords/secret.txt
-        * Container image for the Discovery server.=quay.io/quay_user_id/quipucords:latest
+        * Path for the Django secret=/var/data/secret.txt
+        * Django secret key=ZGV2ZWxvcG1lbnQK
+        * Container image for the Discovery server.=quay.io/abellott/quipucords:latest
         * Discovery Service Account Name=discovery-sa
         * Discovery Celery Worker Minimum Replica Count=3
-        * Discovery Server Host Name=discovery-server-discovery.apps-crc.testing
-        * Discovery Server Cluster Host Name=discovery-server.discovery.svc.cluster.local
         * Discovery Server SSL Port (API/UI)=8443
-        * Discovery Redis Server Cluster Host Name=discovery-redis.discovery.svc.cluster.local
         * Discovery Redis Port=6379
-        * Discovery PostgresQL Server Cluster Host Name=discovery-db.discovery.svc.cluster.local
         * Discovery PostgresQL Database Port=5432
 
 --> Creating resources ...
     serviceaccount "discovery-sa" created
+    secret "discovery-secrets" created
     persistentvolumeclaim "discovery-data-volume-claim" created
     persistentvolumeclaim "discovery-log-volume-claim" created
     service "discovery-server" created
@@ -95,7 +81,10 @@ template.template.openshift.io/discovery created
     Run 'oc status' to view your app.
 
 Application Url: https://discovery-server-discovery.apps-crc.testing
+
 ```
+
+
 
 
 You can see the deployment progress via `crc console` or simply get the pods `oc get pods`
