@@ -37,20 +37,19 @@ Login successful.
 
 You have access to the following projects and can switch between them with 'oc project <projectname>':
 
-    discovery
-  * discovery-dev
+  * discovery
 
 Using project "discovery".
 Creating project discovery ...
 template.template.openshift.io/discovery created
---> Deploying template "discovery/discovery" to project discovery-dev
+--> Deploying template "discovery/discovery" to project discovery
 
      discovery
      ---------
      The Discovery Server application
 
      * With parameters:
-        * Discovery Project namespace=discovery-dev
+        * Discovery Project namespace=discovery
         * Application Hostname=discovery-server-discovery.apps-crc.testing
         * Path for the Ansible Remote Temp directory.=/var/data/tmp/ansible/remote
         * Path for the Ansible Local Temp directory.=/var/data/tmp/ansible/local
