@@ -8,7 +8,8 @@ First step is to build the quipucords container image.
 ```
 $ cd ~/projects/quipucords
 $ make build-container
-$ docker push quipucords quay.io/quay_user_id/quipucords:latest
+# docker tag quipucords:latest quay.io/quay_user_id/quipucords:latest
+$ docker push quay.io/quay_user_id/quipucords:latest
 ```
 
 Then back in the discovery-deployer repo, simply run discodeploy --deploy:
